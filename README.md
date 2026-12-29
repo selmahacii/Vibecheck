@@ -1,37 +1,47 @@
-```mermaid
-graph TD
-    A[Camera] --> B(Next.js Frontend)
-    B --> C(Python FastAPI Backend)
-    
-    subgraph Data Processing Architecture
-    C --> D[Face Mesh Extraction]
-    D --> E{ML Processing}
-    E --> F[CNN Emotion Recognition]
-    E --> G[Physiological Analyzers]
-    F & G --> H[Composite Scoring Engine]
-    end
-    
-    H --> I[Psychological Metrics]
-    I --> B
-    B --> J[Real-time Dashboard]
+# Vibecheck
+
+Reads a face through the camera and estimates mood, attention, stress and fatigue.
+
+<img src=".github/assets/poster.svg" width="100%" alt="Vibecheck. Reads a face through the camera and estimates mood, attention, stress and fatigue. The camera sends images to the program. It finds the face, its key points and the blinks. Seven emotions and the eyes are combined into four gauges.">
+
+## How it works
+
+1. The camera sends images to the program.
+2. It finds the face, its key points and the blinks.
+3. Seven emotions and the eyes are combined into four gauges.
+
+## What is inside
+
+- Emotion model trained on 48 × 48 images (FER2013)
+- Blink detection by eye opening
+- Live dashboard
+
+## Good to know
+
+An experiment. The gauges are estimates, not a medical or psychological opinion. Ask people before filming them.
+
+## Run it
+
+```bash
+pip install -r vibe-check/requirements.txt
+cd vibe-check
+uvicorn app.main:app --reload
+
+# dashboard, from the root
+npm install
+npm run dev        # http://localhost:3005
 ```
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant NextJS
-    participant FastAPI
-    participant ML_Models
-    
-    User->>NextJS: Initialize Session
-    NextJS->>User: Request Video Access
-    User-->>NextJS: Grant
-    
-    loop Real-time Pipeline
-        NextJS->>FastAPI: Transmit Frame
-        FastAPI->>ML_Models: Process Data
-        ML_Models-->>FastAPI: Return Output
-        FastAPI-->>NextJS: Send Metrics
-        NextJS->>User: Render Dashboard
-    end
-```
+These commands come from the project files. They have not been tested again for this page.
+
+## Built with
+
+PyTorch, FastAPI, MediaPipe, Next.js.
+
+## Licence
+
+See [LICENSE](LICENSE).
+
+---
+
+Made by [Selma Haci](https://github.com/selmahacii).
